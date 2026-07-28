@@ -55,10 +55,16 @@ public class Kernel {
     private long pipeline;
 
     public Kernel(String kernelName, String glslSource) {
-        try {
-            Files.write(dumpDir.resolve(kernelName + ".glsl"), glslSource.getBytes(StandardCharsets.UTF_8));
-        } catch (IOException e) {
-            throw new UncheckedIOException(e);
+        if (MCGPUConfig.dumpComputeShaderCode) {
+            try {
+                Path file = dumpDir.resolve(kernelName + ".glsl");
+
+                Files.createDirectories(file.getParent());
+
+                Files.write(file, glslSource.getBytes(StandardCharsets.UTF_8));
+            } catch (IOException e) {
+                throw new UncheckedIOException(e);
+            }
         }
 
         byte[] spirv = ShaderCache.getOrCompile(glslSource);
