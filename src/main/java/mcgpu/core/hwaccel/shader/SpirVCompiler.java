@@ -14,6 +14,10 @@ import java.nio.ByteBuffer;
 
 import net.minecraft.util.MathHelper;
 
+import org.lwjgl.system.MemoryStack;
+
+import com.gtnewhorizon.gtnhlib.bytebuf.MemoryUtilities;
+
 import mcgpu.MCGPU;
 import me.eigenraven.lwjgl3ify.api.Lwjgl3Aware;
 
@@ -40,8 +44,19 @@ public class SpirVCompiler {
 
     public static byte[] compile(String glsl) {
         long result = 0;
+        ByteBuffer source = null;
         try {
-            result = shaderc_compile_into_spv(compiler, glsl, shaderc_glsl_compute_shader, "shader.comp", "main", 0);
+            source = MemoryUtilities.memUTF8(glsl, false);
+
+            try (MemoryStack stack = MemoryStack.stackPush()) {
+                result = shaderc_compile_into_spv(
+                    compiler,
+                    source,
+                    shaderc_glsl_compute_shader,
+                    stack.ASCII("shader.comp"),
+                    stack.ASCII("main"),
+                    0);
+            }
 
             if (shaderc_result_get_compilation_status(result) != shaderc_compilation_status_success) {
                 String errorMessage = shaderc_result_get_error_message(result);
@@ -68,6 +83,10 @@ public class SpirVCompiler {
         } finally {
             if (result != 0) {
                 shaderc_result_release(result);
+            }
+
+            if (source != null) {
+                MemoryUtilities.memFree(source);
             }
         }
     }
