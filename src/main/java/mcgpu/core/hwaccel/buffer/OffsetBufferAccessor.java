@@ -18,6 +18,6 @@ public class OffsetBufferAccessor implements BufferAccessor {
 
     @Override
     public String access(String index) {
-        return buffer + "[pc." + pcName + " + (" + index + ")]";
+        return buffer + "[pc." + pcName + " + uint(" + index + ")]";
     }
 }
