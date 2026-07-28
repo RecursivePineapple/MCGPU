@@ -1,11 +1,11 @@
 package mcgpu.core.hwaccel.buffer;
 
 import com.github.bsideup.jabel.Desugar;
+
 import mcgpu.core.hwaccel.scheduling.KernelSubmissionToken;
 
 @Desugar
-public record BufferDescriptor(
-    KernelSubmissionToken submission, int bufferId, BufferDataType dataType, int lenX,
+public record BufferDescriptor(KernelSubmissionToken submission, int bufferId, BufferDataType dataType, int lenX,
     int lenY, int lenZ) {
 
     public void assertLayout(BufferDataType dataType, int lenX) {

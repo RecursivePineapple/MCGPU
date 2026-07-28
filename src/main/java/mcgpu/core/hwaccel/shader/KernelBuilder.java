@@ -31,8 +31,7 @@ public class KernelBuilder {
     }
 
     public static String getStandardHeader(int localSizeX, int localSizeY, int localSizeZ) {
-        return "#version 460\n\nlayout(local_size_x="
-            + localSizeX
+        return "#version 460\n\nlayout(local_size_x=" + localSizeX
             + ", local_size_y="
             + localSizeY
             + ",local_size_z="
@@ -125,7 +124,9 @@ public class KernelBuilder {
             preamble.append("#define GET_")
                 .append(macroName)
                 .append("(index) ")
-                .append(buffer.getDataType().fromUint(buffer.access("index")))
+                .append(
+                    buffer.getDataType()
+                        .fromUint(buffer.access("index")))
                 .append("\n");
         }
 
@@ -135,36 +136,63 @@ public class KernelBuilder {
                 .append("(index, value) ")
                 .append(buffer.access("index"))
                 .append(" = ")
-                .append(buffer.getDataType().toUint("value"))
+                .append(
+                    buffer.getDataType()
+                        .toUint("value"))
                 .append("\n");
         }
     }
 
     public void addInputBuffer(String name, BufferLayout layout) {
         inputs.put(name, layout);
-        addBufferMacros(KernelBuilder.toScreamingSnakeCase(name), pushConstants.addArenaOffset(layout.dataType(), name), true, false);
+        addBufferMacros(
+            KernelBuilder.toScreamingSnakeCase(name),
+            pushConstants.addArenaOffset(layout.dataType(), name),
+            true,
+            false);
     }
 
     public void addOutputBuffer(String name, BufferLayout layout) {
         outputs.put(name, layout);
-        addBufferMacros(KernelBuilder.toScreamingSnakeCase(name), pushConstants.addArenaOffset(layout.dataType(), name), true, true);
+        addBufferMacros(
+            KernelBuilder.toScreamingSnakeCase(name),
+            pushConstants.addArenaOffset(layout.dataType(), name),
+            true,
+            true);
     }
 
     public void addParameter(BufferDataType dataType, String name) {
         String pcName = pushConstants.addParameter(dataType, name);
-        preamble.append("#define GET_").append(toScreamingSnakeCase(name)).append(" ").append(pcName).append("\n");
+        preamble.append("#define GET_")
+            .append(toScreamingSnakeCase(name))
+            .append(" ")
+            .append(pcName)
+            .append("\n");
     }
 
     public void addMacro(String name, String repl) {
-        preamble.append("#define ").append(name).append(" ").append(repl).append("\n");
+        preamble.append("#define ")
+            .append(name)
+            .append(" ")
+            .append(repl)
+            .append("\n");
     }
 
     public void addMacro(String name, float value) {
-        preamble.append("#define ").append(name).append(" ").append(value).append("f").append("\n");
+        preamble.append("#define ")
+            .append(name)
+            .append(" ")
+            .append(value)
+            .append("f")
+            .append("\n");
     }
 
     public void addMacro(String name, int value) {
-        preamble.append("#define ").append(name).append(" ").append(value).append("\n");
+        preamble.append("#define ")
+            .append(name)
+            .append(" ")
+            .append(value)
+            .append("\n");
     }
 
     /// theThing -> THE_THING TheThing -> THE_THING

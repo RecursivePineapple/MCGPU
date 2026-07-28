@@ -7,6 +7,7 @@ import org.lwjgl.vulkan.VK10;
 import org.lwjgl.vulkan.VkCommandBuffer;
 
 import com.google.common.collect.ImmutableMap;
+
 import mcgpu.core.hwaccel.KernelContext;
 import mcgpu.core.hwaccel.buffer.BufferAllocator;
 import mcgpu.core.hwaccel.buffer.BufferDescriptor;
@@ -58,8 +59,7 @@ public abstract class StandardKernelExecutor<Key> implements KernelExecutor<Key>
     }
 
     @Override
-    public Map<String, BufferDescriptor> getOutputs(
-        ComputePlan plan, KernelSubmissionToken submission, Key key,
+    public Map<String, BufferDescriptor> getOutputs(ComputePlan plan, KernelSubmissionToken submission, Key key,
         Map<String, BufferDescriptor> inputs) {
 
         this.inputs.forEach(

@@ -65,7 +65,13 @@ public class VulkanConstantPool implements ConstantBuffer {
         dataLength = newEnd;
         dirty = true;
 
-        return new VulkanArenaSlot(GPUBufferBinding.Constants, dataType, offset, data.remaining() / dataType.width(), 1, 1);
+        return new VulkanArenaSlot(
+            GPUBufferBinding.Constants,
+            dataType,
+            offset,
+            data.remaining() / dataType.width(),
+            1,
+            1);
     }
 
     public void update(VkCommandBuffer commands) {

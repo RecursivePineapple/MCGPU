@@ -37,7 +37,8 @@ public class PushConstantLayout {
     }
 
     @Desugar
-    public record ArenaOffsetPushConstant(String bufferName, String pcName, int pcWordOffset, String comment) implements PushConstant {
+    public record ArenaOffsetPushConstant(String bufferName, String pcName, int pcWordOffset, String comment)
+        implements PushConstant {
 
         @Override
         public int getWordOffset() {
@@ -108,8 +109,8 @@ public class PushConstantLayout {
     }
 
     @Desugar
-    public record ParameterPushConstant(BufferDataType dataType, String paramName, String pcName, int pcWordOffset, String comment)
-        implements PushConstant {
+    public record ParameterPushConstant(BufferDataType dataType, String paramName, String pcName, int pcWordOffset,
+        String comment) implements PushConstant {
 
         @Override
         public int getWordOffset() {
@@ -230,7 +231,8 @@ public class PushConstantLayout {
 
         if (offset == -1) {
             throw new IllegalStateException(
-                "All push constant slots are full: cannot allocate another one: " + (nameHint == null ? Integer.toString(constantByteOffset) : nameHint));
+                "All push constant slots are full: cannot allocate another one: "
+                    + (nameHint == null ? Integer.toString(constantByteOffset) : nameHint));
         }
 
         String pcName = "constantOffset" + pushConstants.size();
